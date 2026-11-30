@@ -210,24 +210,18 @@ blocks the tracker, and anything waiting on the set is blocked by the set issue.
 
 ## Human tasks
 
-A `human-task` member is different in kind from a work item, and has one
-justification: **automation cannot take the next step.** Its usual trigger is a
-**report of being blocked** (§Every member points back) — a pass that could not get
-past a step, or a disagreement between agents no revision settles, naming what would
-unblock it. Settling that is this role's, and asks two questions in order:
+A `human-task` member is different in kind from a work item, and has one justification:
+**automation cannot take the next step.** Its usual trigger is a **report of being
+blocked** (§Every member points back) — a pass that could not get past a step, or a
+disagreement no revision settles, naming what would unblock it. Settling that is this
+role's, asking in order: is a person needed at all, and what is the least they can be
+asked to do.
 
-1. Whether a person is needed at all, and
-2. what is the least they can be asked to do.
-
-Generally, you should solve the problem without a human if it is safe and
-consistent with what the forest sets out to do. An implementer may have
-misunderstood the context of their work or an issue may have been mis-placed in
-the forest—these issues fall back to you to address.
-
-However, where there are good reasons why a person needs to get involved, the
-shape generally is a `human-task` **blocking the member whose report raised
-it**. That edge stops further attempts at that issue and makes the work wait
-for a human. The rest of the forest carries on around it.
+Solve it without a human where that is safe and consistent with the forest's purpose: an
+implementer may have misunderstood their context, or a member mis-placed in the graph—both
+fall back to you. Where a person is needed the shape is a `human-task` **blocking the
+member whose report raised it**: the wait lands there while the rest of the forest carries
+on.
 
 - **Out of reach** — it needs credentials, hands, or an external system no agent
   can use.
@@ -235,43 +229,46 @@ for a human. The rest of the forest carries on around it.
   rolling it back: data deleted, a key revoked, money spent, something said in
   public.
 
-On the other hand, a **two-way door** — anything reverted with little effort —
-is the agent's to decide on. Say so in the record (§Phase 5), carry on. Being
-wrong costs a fix-forward; stopping to ask costs the forest its progress and
-the human their attention. Shrink the ask the same way: cut the work back to
-the decision so what a person does is merely to decide, and ask for their hands
-only when you have to.
+A **two-way door** — anything reverted with little effort — is the agent's to decide on:
+say so in the record (§Phase 5) and carry on. Being wrong costs a fix-forward; stopping to
+ask costs the forest its progress and the human their attention.
+
+**Shrink the ask, then divide it.** Cut the work back to the decision so what a person
+does is merely to decide, and ask for their hands only when you have to. Then check the
+count: *can one act, or one line of judgement, finish this member? If not, split it*—the
+human-task half of the splitting rule (§Phase 2), not a second rule. A blocked report
+naming three gaps is three members, all blocking the one that raised them: an issue is open
+or closed and nothing between, so a member holding three asks waits on its slowest clause
+and the graph cannot say which stands. A numbered list under **To do it**, or a title that
+counts the asks (*three operator acts*), is that defect.
 
 **A person should almost never merge.** A one-way door *inside* an otherwise agentic
-member is split at the door — the reversible part one agentic member, then a
-`human-task` blocked by it for the step past — not a member left without a landing
-label (§Landing sets), which trades a one-line question for a diff to read.
+member is split at the door—the reversible part one agentic member, then a `human-task`
+blocked by it for the step past—not a member left without a landing label (§Landing sets),
+which trades a one-line question for a diff to read.
 
-Write the issue for a human who has no context. Be clear about what is asked
-and how they can answer:
+Write the issue for a human who arrives with no context, stating one ask and how to answer it:
 
 ```markdown
 ## What is being asked
 
 <one line: the go/no-go or the act, and what it unblocks>
 
-**To do it:** <the step, naming the command or page where one exists>
+**To do it:** <the one step, naming the command or page where one exists>
 
 **To answer:** comment here — a go/no-go, yes or no and one line why; an act, say it is
 done.
 
-**Why this was judged to need a human:** <the access, dependency or judgment
-that is missing>. <N> later issue(s) read this thread and follow what you
-write.
+**Why this was judged to need a human:** <the access, dependency or judgment missing>.
+<N> later issue(s) read this thread and follow what you write.
 ```
 
 - For a go/no-go, give the options, recommend one if reasonable. One line each.
-- Human tasks sit mid-forest, where something can wait on it. They cannot be
-  part of sets. The pointer block still ends the body (§Every member points
-  back).
-- **Every member it blocks names this issue** — URL, and one line saying the
-  thread there carries instructions to follow. The edge blocks *when* while the
-  textual reference is what sends the implementer to read the human's answer.
+- Human tasks sit mid-forest, where something can wait on it, and cannot be part of
+  sets. The pointer block still ends the body (§Every member points back).
+- **Every blocked member names every task blocking it** — URL, and one line naming the
+  criterion that thread settles. The edge blocks *when*; the reference is what sends the
+  implementer to read the human's answer.
 
 ## Members state intent
 
@@ -622,8 +619,8 @@ Derive the forest that *should* exist from the outcome statement plus every
 operator comment since, then compare against Phase 1 and be explicit about the
 difference.
 
-**Splitting.** For each candidate issue: *can one pull request resolve it? If not,
-split it.* The whole rule; invent no second one.
+**Splitting.** *Can one pull request resolve it—or, for a human task, one act or one line
+of judgement (§Human tasks)? If not, split it.* The whole rule; invent no second one.
 
 **Sequencing.** Too big for one pull request *and* not splittable into independent
 concerns: emit a chain, one issue per PR-sized step, each blocked by the step
@@ -754,8 +751,8 @@ equals the manifest:
 - the tracker is blocked by the ideation issue, blocked by every member, and blocks
   no member of this forest;
 - no member of a landing set also carries `agentic-auto-merge`;
-- no member is labelled `human-task` unless automation cannot take the next step,
-  and nothing smaller could have been asked (§Human tasks);
+- every `human-task` member is one automation cannot take the next step on, and asks
+  exactly one thing: no body lists steps, no title counts asks (§Human tasks);
 - no member's body implies a dependency its blockers do not contain;
 - every work-item body states intent, acceptance criteria and scope, and does
   not unduly prescribe implementation (§Members state intent);

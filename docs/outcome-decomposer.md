@@ -231,12 +231,11 @@ Not dispatched. Nothing here is read by a run.
 - **Why they are rare.** A human task stops the branch that reaches it and everything
   downstream of it, while the rest of the forest finishes early and then waits. That is
   also why it hangs off the member whose blocked report raised it: the wait lands on a
-  branch already stuck, not on one that would otherwise have run. So the cost is the
-  waiting rather than the work inside the issue, paid in wall-clock and in the
-  operator's attention. Asking often also trains them to skim, which makes the questions
-  that genuinely need an answer harder to get read (the same reason dissent is raised once,
-  §Pushing back). Which is why §The shape of a forest says *used sparingly*: a budget of
-  attention, not politeness.
+  branch already stuck, not one that would otherwise have run. The cost is the waiting
+  rather than the work inside the issue, in wall-clock and the operator's attention — and
+  asking often trains them to skim, making the questions that genuinely need an answer
+  harder to read (the same reason dissent is raised once, §Pushing back). Hence §The shape
+  of a forest says *used sparingly*: a budget of attention, not politeness.
 - **The one justification: automation cannot take the next step.** Two ways that happens,
   and the issue names which. Either the step is **out of reach** — credentials, a person's
   hands, a system outside every repository the forest touches — or the step stands at a
@@ -244,63 +243,63 @@ Not dispatched. Nothing here is read by a run.
   human" so a reader can check the call, the way the defect list lets a reader check a
   defect (§Defects). A report of being blocked, left on the tracker (§The pointer block),
   is how that fact reaches this role — a pass that could not get past a step, or a
-  disagreement between agents no revision settles, neither able to place the member
-  itself — so it is evidence for this justification rather than an instruction to obey it,
-  the same check the body's own reason is put to. Settling one is this role's, and the
-  questions go in order: is a person needed at all, and what is the least they can be asked
-  to do. A decision taken in one line beats a task someone must carry out, so a forest
-  asks for hands last.
+  disagreement no revision settles, neither able to place the member itself — evidence for
+  this justification rather than an instruction to obey it. Settling one is this role's,
+  and the questions go in order: is a person needed at all, and what is the least they can
+  be asked to do. A decision taken in one line beats a task someone must carry out, so a
+  forest asks for hands last.
+- **Why one ask per member, not one member per report.** Least is a count as well as a
+  size, and an issue is open or closed and nothing between: a member holding three asks
+  waits on its slowest clause, and which asks still stand is readable only from comments.
+  One ask each makes the graph the record — a closed task is an answered one, a member
+  still blocked names its remaining gap — and lets an operator finish the acts out of
+  order; dividing spends cap slots, not attention.
 - **One-way doors and two-way doors**, the Amazon distinction the rules borrow: a two-way
-  door is a step or decision that can be reverted with little effort, a one-way door is one
-  that cannot. Rollback covers the ordinary engineering decision, so the agent decides it,
-  puts it in the report and carries on — being wrong costs a fix-forward, being right costs
-  nothing. At a one-way door the decision is the human's and the graph waits: data deleted,
-  a key revoked, money spent, something said in public. A go/no-go is filed under the
-  one-way doors rather than beside them because that is what makes it worth asking about —
-  a go/no-go on something reversible is a two-way door wearing a question mark, and the
-  agent's to walk through. Two-way doors still get reported: the human learns what was
-  decided, they were simply never in the way of it.
-- **Why a decision beats a review.** The bias is short: a person should almost never
-  merge. The two shapes wait the same length and cost the reader differently. A human task
-  asks for one line of judgement and arrives with the
-  reversible work already done, so the wait is only for the answer. A member no agent may
-  land asks a person to hold the agent's whole context — the files it read, the tests it
-  ran, the blast radius of its change — before anything may land. A review answers *no, do
-  it again*, which dispatches the implementer and pays for the work twice; a go/no-go
-  answers *no, don't*, having spent nothing. And an unlabeled member is not a decision at
-  all: it is the default, so nothing in the record says anyone chose it, where the human
-  task names its ground, its door and its date.
-- **What is not a human task.** A question about the shape of the outcome is dissent while
-  the root is open (§Venues), not a member. A wish that someone would double-check the
-  agent's work is the reviewer's job and the labels' (§Landing sets). Neither needs an issue
-  that blocks the graph.
-- **Why the issue spells out the ask and the answer.** Whoever reads it arrives with no
-  context and no reason to acquire any, so the body says what is wanted, how to do it and
-  where to reply — the minimum that closes without a reply-and-wait cycle, which would pay
-  the stall twice. Options with a recommendation for a go/no-go, because a question with no
-  candidate answer invites a conversation where a choice was wanted.
+  door is a step reverted with little effort, a one-way door is not. Rollback covers the
+  ordinary engineering decision, so the agent decides it, puts it in the report and carries
+  on — being wrong costs a fix-forward, being right costs nothing. At a one-way door the
+  decision is the human's and the graph waits: data deleted, a key revoked, money spent,
+  something said in public. A go/no-go sits under the one-way doors, which is what makes it
+  worth asking about: one on something reversible is a two-way door wearing a question
+  mark. Two-way doors still get reported, so the human learns what was decided.
+- **Why a decision beats a review.** A person should almost never merge. The two shapes
+  wait the same length and cost the reader differently. A human task asks one line of
+  judgement, arriving with the reversible work already done, so the wait is only for the
+  answer. A member no agent may land asks a person to hold the agent's whole context — files
+  read, tests run, blast radius — before anything may land. A review answers *no, do it
+  again*, dispatching the implementer and paying twice; a go/no-go answers *no, don't*,
+  having spent nothing. And an unlabelled member is no decision: it is the default, so
+  nothing records anyone choosing it, where the human task names its ground, its door and
+  its date.
+- **What is not a human task.** A question on the outcome's shape is dissent while the root
+  is open (§Venues), not a member; a wish that someone double-check the agent's work is the
+  reviewer's job and the labels' (§Landing sets). Neither needs an issue blocking the graph.
+- **Why the issue spells out the ask and the answer.** The reader arrives with no context
+  and no reason to acquire any, so the body says what is wanted, how to do it and where to
+  reply — the minimum that closes without a reply-and-wait cycle, which would pay the stall
+  twice. A go/no-go gets options and a recommendation: an open question invites a
+  conversation where a choice was wanted.
 - **Why later issues link back to the task.** A blocking edge says only *do not start yet*
   and carries no content, so an implementer who never sees the human's answer invents one,
-  and nothing fails when that happens. The link is what turns the answer into part of the
-  work. This does not contradict "prose is not a dependency": the edge still decides when,
-  the prose carries what the human said.
+  and nothing fails. The link makes the answer part of the work; "prose is not a dependency"
+  still holds, since the edge decides when and the prose carries what the human said.
 - **Why the landing label is a manifest column.** A work item created without one stays
   an agent's to implement and is merged by a person by default: a wait on the landing
-  axis, not a `human-task`, and silent because nothing fails. A Phase 4 bullet said it
-  and runs still missed it: the recipe above that bullet names one label, the seeding
-  label, and ends by removing a label, so a run that had done both narrated its label
-  work as finished. Hence the label is decided in the manifest, where a run commits to
-  what it is about to write, and Phase 4 carries out the row. Same argument as §The
-  pointer block: prose is where a rule is explained, the manifest is where it is obeyed.
+  axis, not a `human-task`, and silent because nothing fails. A Phase 4 bullet said it and
+  runs still missed it: the recipe above that bullet names one label, the seeding label,
+  and ends by removing a label, so a run that did both narrated its label work as done.
+  Hence the label is decided in the manifest, where a run commits to what it is about to
+  write, and Phase 4 carries out the row. Same argument as §The pointer block: prose is
+  where a rule is explained, the manifest is where it is obeyed.
 - **Two waits, two labels.** A missing landing label waits on one merge and leaves an
   agent doing the work; `human-task` waits on the work itself and has no pull request at
   all. Conflating them is how a forest halts for things a two-way door would settle, so
   the prompt says which axis a member sits on by which label it carries. A `Needs a
-  human` note inside a pull request body waits on nothing, no edge pointing at it and
-  no dispatch reading it; runs took that latitude as licence to offload, up to asking
-  a person to file issues a run had skipped, after which a tracker closed an outcome
-  nobody could observe. Only the graph may request a human: an artefact reports
-  one waiting, which is why a pull request carries none and an abort's comment does.
+  human` note in a pull request body waits on nothing: no edge points at it, no dispatch
+  reads it, and runs took that latitude as licence to offload, up to asking a person to
+  file issues a run had skipped — after which a tracker closed an outcome nobody could
+  observe. Only the graph may request a human; an artefact may report one waiting, which
+  is why a pull request carries none and an abort's comment does.
 
 ## Members state intent
 
