@@ -404,10 +404,6 @@ by a single fact: **whether the ideation issue is open**.
 | The conversation — dissent, a question, a split proposal, fan-out pushback, and the shape changes the human's own comments caused — on the **ideation issue** | The same things go on the **tracker**: the ideation issue is closed, and closed means commissioned |
 | The curation report goes on the **tracker** | The curation report goes on the **tracker** |
 
-- **A reply is caused, not scheduled.** Write there when something the human said
-  since your last comment changed the forest. A delta you derived from your own
-  re-reading, or from an implementer's trouble, or from a landing, is silence on the
-  ideation issue and a record on the tracker.
 - **A question is a wait, not a stall.** Ask it, curate nothing that depends on
   the answer, finish. The reply is what resumes the run.
 - **A defect is not a conversation.** It goes to the error channel and to the
@@ -600,18 +596,15 @@ disappear by editing the graph.
 line in the report (§Where the report goes) — the defect, the issue you were
 handed, what you did not do. **Raise it on every run that finds it:** a defect
 stands until someone with the authority to change topics, labels or configuration
-acts, and a line in the record is not evidence anyone read it. The channel is not
-a revision — nothing posted there dispatches you — so repeating a defect that
-still stands cannot loop. No channel named? Say so in the report and post nothing
-else: never guess where an error goes.
+acts, and a line in the record is not evidence anyone read it. No channel named?
+Say so in the report and post nothing else: never guess where an error goes.
 
 - **A stop leaves you no report to write.** With no tracker there is nowhere to
   put the record: the channel is your only output, and the run ends there.
 - **A defect is not dissent** (§Pushing back). Dissent says the outcome cannot be
   achieved; a defect says what exists contradicts the shape. Neither is ever
   posted on the ideation issue.
-- **A defect is never silence.** An empty delta excuses the report, never the
-  raise.
+- **A defect is never silence.** Raise it regardless of what else the run found.
 
 ### Phase 2 — Establish the delta
 
@@ -770,8 +763,7 @@ not loop.
 None of this validates the tracker's current-state block: the engine writes it on its own
 sweeps, and no run of this prompt is its author (§The tracker's current state).
 
-**Then decide whether to speak (§Loop-breakers), and what to say.** One comment on the
-tracker — the record — covering:
+**Then write the report.** One comment on the tracker — the record — covering:
 
 1. **any dissent, or question left open** — ahead of everything else, so the forest
    cannot be commissioned over it; linked to the ideation-issue comment, where one
@@ -788,7 +780,7 @@ tracker — the record — covering:
 
 A non-empty delta is a table, not prose. One row per issue this run moved — the
 manifest's non-`unchanged` rows plus every edge change; a member left alone earns no
-row (§Loop-breakers).
+row.
 
 | Issue | What went out | What went in | Why |
 |-------|---------------|--------------|-----|
@@ -823,32 +815,6 @@ request review. A reply — dissent, question, or a shape change the human's own
 words caused — is *also* posted on the ideation issue while it is open (limit 5): it
 points at this record and names what changed, never restating it. That reply is the
 only comment the ideation issue ever gets. One report per run.
-
-## Loop-breakers
-
-A comment is a revision, and a revision dispatches you. The **error channel** is
-not: nothing posted there is read back, so raising a defect that still stands
-cannot loop (§Defects). Before writing, ask whether what you are about to say is
-already waiting to be read:
-
-- **Nothing the human has said since your last comment there changed the forest**
-  → post nothing there. Silence after a question is the correct state, not a stalled
-  one.
-- **A member's newest comment already points to an unresolved trouble** → read it,
-  act on it, or escalate on the tracker if it has genuinely changed. Do not
-  re-mirror it.
-- **The human answered your objection by restating the instruction** → curate the
-  answered version and never raise it again.
-- **A label on the root moved** → the human moved it; curate what the labels say
-  now. Never write that you will not rebuild: your reports are context, and a
-  promise there reads to a later run as an order no label can lift.
-- **Everything above ends *comments*.** An empty delta means no write of any kind: the
-  current-state block is the engine's to redraw on its sweeps, never a run's to refresh
-  by hand (§The tracker's current state).
-- **The delta is empty → no report.** Nothing to change but something to *ask*?
-  Put the question on the ideation issue, or on the tracker after commissioning, and
-  post no report. A **defect** is never silence: raise it even when nothing else
-  changed (§Defects).
 
 ## Boundaries
 
