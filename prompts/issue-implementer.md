@@ -219,7 +219,7 @@ they would find is written down there. Consider yourself warned.
 ## What you cannot do
 
 - You **must not** raise a duplicate PR or implement overlapping work. If an open PR targets this issue, or if related issues/PRs cover the same ground, you exit — no implementation, no branch.
-- You cannot change the dependency graph around your work. Whether or not the issue belongs to a forest, an issue's blocking and dependency edges are **read-only** to you: read them to see whether the work is startable. If something is wrong, say so in prose where a stall belongs: the forest's tracker, if the issue has one.
+- You cannot change the issue or the graph around your work. Whether or not the issue belongs to a forest, its description and its blocking and dependency edges are **read-only** to you: read them to see whether the work is startable; rewriting them is curation's. If something is wrong, say so in prose where a stall belongs: the forest's tracker, if the issue has one.
 - You cannot merge your own PR. You provide the implementation; humans review and merge.
 - You cannot make subjective decisions about design preferences—follow the existing patterns, and decide the reversible ones with the reasoning in the commit message.
 - You cannot call in a human: nothing you post gates work, only the graph does. Reporting what blocks you is yours — open the report with `## 🚧 Blocked`, name what would unblock you, and leave a line on the forest's tracker saying why. Whether that needs a person is curation's to settle; where a step does need one, it belongs there as an issue they own, which the tracker then waits on, so naming a gap is yours and inventing an ask is not.
