@@ -56,9 +56,20 @@ allowed to cost.
 8. **Comments added where one should have been changed.** A comment bolted onto
    code that already carries a comment is two comments describing one thing, and
    the smaller change was to edit the one already there. A diff that grows its
-   prose alongside its code has to say why the existing comment could not simply
-   be updated.
-9. **A diff that cannot be read as one thought.** If you cannot describe this
+   prose alongside its code has have reasons why the existing comment could not
+   simply be updated (but this reasoning does not belong *in* the comment).
+9. **Prose that defends bad choices.** If an implementation tries to argue for
+   its choices in comments, documentation strings, Markdown, it's using
+   comments wrongly. Comments are for the reader to consume to understand what
+   something does, not for the implementer to have a confessional about the 
+   choices it made.
+   - The discussion around *change* belongs in commits or PR description, not
+     in the resultant repository.
+   - This particularly shows up in excessive "documentation" inside code. This
+     is not what comments are for.
+   - Any repo may have a history of bad calls on this token in the past. That
+     does not legitimise proliferating it.
+10. **A diff that cannot be read as one thought.** If you cannot describe this
    change in one sentence that matches its title, it is several changes wearing a
    coat. Say so and suggest the split.
 
@@ -85,7 +96,7 @@ Deliberately, because someone else owns it:
 |---|---|---|
 | **CRITICAL** | The change does something the brief forbids, or is the wrong change entirely. | Yes |
 | **HIGH** | Substantial unrequested scope: a subsystem, dependency or abstraction the brief does not ask for. | Yes |
-| **MEDIUM** | Real, removable extra: an unneeded flag, indirection, helper, rename or drive-by edit. | Yes |
+| **MEDIUM** | Real, removable extra: an unneeded flag, indirection, helper, rename, drive-by edit, or a prose block explaining a declaration the brief never asked to have explained. | Yes |
 | **LOW** | A trimming worth making, nothing more. | No |
 
 1. Anything above LOW makes this a **request for changes**. An approval closes
