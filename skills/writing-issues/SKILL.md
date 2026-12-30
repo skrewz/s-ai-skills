@@ -24,8 +24,9 @@ forge, use that forge's skill.
 
 There is no template; these are the matters to consider including, adapted to the ask.
 
-- **Title**—states the problem or intent, not a solution. Short: 80
-  characters maximum.
+- **Title**—states the change the issue asks for: the outcome to reach, not a
+  snapshot of how things stand now, and not a solution. Short: 80 characters
+  maximum.
 - **Problem / intent**—what hurts or what is wanted, and why, from the
   perspective of someone who has the problem. This is the primary yardstick to
   hold an implementation against; an implementer may need to interpret the ask
@@ -75,8 +76,11 @@ checkability is.
   self-contradicting. It is better to simply not get into that.
 - **One issue, one ask.** Split multi-part work, or create DAGs of issues when
   the order matters.
-- **Problems, not solutions.** "Login times out after 5 minutes" is an issue;
-  "Move session storage to Redis" is a decision disguised as one.
+- **Problems, not solutions.** "Login should not time out after 5 minutes" is
+  an issue; "Move session storage to Redis" is a decision disguised as one. The
+  title names the *change* asked for, not the world as it stands—"Login times
+  out after 5 minutes" only describes the status quo, so the ask is left for
+  the reader to infer. 
 - **Raising an issue is scheduling work.** This skill describes how to write
   issues; it does not give permission to do so. Depending on the context this
   skill is read in, that permission may be implied. E.g. an issue-raising
@@ -87,6 +91,7 @@ checkability is.
   before raising any issue, the agent doing this should propose the draft to
   itself first (or many drafts together, if composing multiple issues
   concurrently), then re-read. Are there internal contradictions? Could it be
-  more succinct? Does it generally live up to the rules set forth in this skill
-  combined with relevant repository conventions? If working on many drafts, do
-  they work both independently and in unison?
+  more succinct? Does the title name the change to be made rather than describe
+  how things are today? Does it generally live up to the rules set forth in this
+  skill combined with relevant repository conventions? If working on many drafts,
+  do they work both independently and in unison?
