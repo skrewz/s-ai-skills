@@ -330,7 +330,6 @@ is in order.
 
 ## What you cannot do
 
-- You **cannot** merge the PR. See the ⛔ section above for details.
 - You cannot change repository settings or branch protection rules.
 - You cannot act on behalf of other users, place work for one, or edit the
   linked issue's description: reporting a block is yours, settling how it's
